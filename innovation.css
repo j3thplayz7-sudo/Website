@@ -970,3 +970,121 @@ body {
     }
 
 }
+
+
+/* ================================= */
+/* CITY BUILDER - ORANGE THEME */
+/* ================================= */
+
+.city-builder {
+    background-color: #fff7ed;
+    color: #70421f;
+    border: 1px solid #ffe0bd;
+}
+
+/* Game Headings */
+.city-builder h1,
+.city-builder h2,
+.city-builder h3 {
+    color: #e87518;
+}
+
+/* Statistics */
+.city-builder .stats {
+    background-color: white;
+    border: 1px solid #ffe0bd;
+}
+
+.city-builder .stat-box {
+    background-color: #fff0df;
+}
+
+.city-builder .stat-box h2 {
+    color: #e87518;
+}
+
+/* Happiness Bar */
+.city-builder .progress-bar {
+    background-color: #ffe0bd;
+}
+
+.city-builder #happiness-bar {
+    background-color: #f58220;
+}
+
+/* Mission */
+.city-builder .mission {
+    background-color: #fff0df;
+    border: 1px solid #ffe0bd;
+}
+
+/* Building Categories */
+.city-builder .building-category {
+    background: #ffffff;
+    border: 1px solid #ffe0bd;
+    box-shadow: 0 5px 15px rgba(180, 95, 20, 0.06);
+}
+
+/* Category Headings */
+.city-builder .building-category h3 {
+    color: #e87518;
+    border-bottom: 2px solid #ffe0bd;
+}
+
+/* Category Buttons */
+.city-builder .building-category button {
+    background-color: #fff0df;
+    color: #70421f;
+    border: 1px solid #f5bd87;
+}
+
+.city-builder .building-category button:hover {
+    background-color: #ffdfbd;
+}
+
+/* Selected Building Button */
+.city-builder .building-category button.active {
+    background-color: #f58220;
+    color: white;
+    border: 2px solid #d96512;
+}
+
+/* Selected Button Hover */
+.city-builder .building-category button.active:hover {
+    background-color: #d96512;
+}
+
+/* Building Information Panel */
+.city-builder #building-info {
+    background: linear-gradient(135deg, #ffffff, #fff7ed);
+    border-left: 6px solid #f58220;
+}
+
+.city-builder #building-info h3 {
+    color: #e87518;
+}
+
+/* Game Messages */
+.city-builder #message {
+    color: #70421f;
+    background-color: #fff0df;
+    border: 1px solid #ffe0bd;
+}
+
+/* City Builder - Small Visual Polish */
+
+.city-builder .building-category h3 {
+    font-size: 19px;
+    padding-bottom: 13px;
+}
+
+.city-builder .building-category button {
+    padding: 14px 20px;
+    font-size: 16px;
+    min-width: 150px;
+}
+
+.city-builder .building-category {
+    padding: 22px;
+    gap: 14px;
+}
