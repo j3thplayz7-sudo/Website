@@ -200,6 +200,13 @@ body {
 }
 
 
+/* Hide SDG Side Panels on Normal Screens */
+
+.sdg-side-panel {
+    display: none;
+}
+
+
 /* ================================= */
 /* LARGE MONITOR RESPONSIVE DESIGN */
 /* ================================= */
@@ -254,6 +261,84 @@ body {
 
     .sdg-info-section p {
         font-size: 19px;
+    }
+
+}
+
+
+/* ================================= */
+/* LARGE MONITOR - SDG SIDE PANELS */
+/* ================================= */
+
+@media (min-width: 1600px) {
+
+    .sdg-introduction {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr) 220px;
+        align-items: start;
+        gap: 35px;
+
+        width: 94%;
+        max-width: 1800px;
+        padding: 50px 0;
+    }
+
+    .sdg-main-content {
+        min-width: 0;
+    }
+
+    /* Side Panels */
+
+    .sdg-side-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        padding-top: 30px;
+    }
+
+    .side-card {
+        background: linear-gradient(145deg, #ffffff, #fff0df);
+        border: 1px solid #ffe0bd;
+        border-radius: 18px;
+        padding: 25px 18px;
+        text-align: center;
+
+        box-shadow: 0 8px 20px rgba(180, 95, 20, 0.08);
+    }
+
+    .side-card h3 {
+        color: #e87518;
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
+
+    .side-number {
+        display: block;
+        color: #f58220;
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .side-card p {
+        color: #70421f;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* Main Content */
+
+    .sdg-info-section {
+        padding: 35px 10px;
+    }
+
+    .sdg-info-section h2 {
+        font-size: 32px;
+    }
+
+    .sdg-info-section p {
+        font-size: 19px;
+        line-height: 1.9;
     }
 
 }
