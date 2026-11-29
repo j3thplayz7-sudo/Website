@@ -1,20 +1,38 @@
-function flipCard(card) {
-    card.classList.toggle("flipped");
-}
+
 /* ============================= */
-/* INNOVATION QUIZ */
+/* FLIP CARDS                    */
 /* ============================= */
 
+// Function that allows users to flip an innovation card
+function flipCard(card) {
+
+    // Toggle the "flipped" CSS class
+    // If the card is not flipped, it becomes flipped
+    // If it is already flipped, it returns to its original position
+    card.classList.toggle("flipped");
+}
+
+
+/* ============================= */
+/* INNOVATION QUIZ                */
+/* ============================= */
+
+// Store all 10 quiz questions inside an array
 const questions = [
 
     {
+        // The question that will be displayed
         question: "1. How does the internet travel across oceans?",
+
+        // Four possible answers for the question
         answers: [
             "Through underwater fibre-optic cables",
             "Through underwater tunnels",
             "Through satellites only",
             "Through radio towers"
         ],
+
+        // The index of the correct answer (starting from 0)
         correct: 0
     },
 
@@ -119,22 +137,46 @@ const questions = [
 
 ];
 
+
+/* ============================= */
+/* QUIZ VARIABLES                 */
+/* ============================= */
+
+// Stores the position of the current question in the array
+// Starts at 0 because JavaScript uses zero-based indexing
 let currentQuestion = 0;
+
+// Keeps track of the number of correctly answered questions
+// Starts at 0 because the user has not answered anything yet
 let score = 0;
+
+// Tracks whether the user has answered the current question
+// false = not answered
+// true = already answered
 let answered = false;
 
 
-/* Start the quiz */
+/* ============================= */
+/* START THE QUIZ                 */
+/* ============================= */
 
+// Function that starts or restarts the innovation quiz
 function startQuiz() {
 
+    // Make the quiz section visible on the webpage
     document.getElementById("quiz").style.display = "block";
 
+    // Reset the question counter to the first question
     currentQuestion = 0;
+
+    // Reset the user's score to 0
     score = 0;
 
+    // Display the first question and its answer buttons
     showQuestion();
 
+    // Automatically scroll the webpage down to the quiz section
+    // "smooth" makes the scrolling animation gradual
     document.getElementById("quiz").scrollIntoView({
         behavior: "smooth"
     });
@@ -142,38 +184,58 @@ function startQuiz() {
 }
 
 
-/* Display a question */
+
+
+/* ============================= */
+/* DISPLAY THE QUIZ QUESTION     */
+/* ============================= */
 
 function showQuestion() {
 
+    // Reset the answer status for the new question
     answered = false;
 
+    // Get the current question from the questions array
     const question = questions[currentQuestion];
 
+    // Display the current question on the webpage
     document.getElementById("question").textContent =
         question.question;
 
+    // Find the HTML container where the answer buttons will appear
     const answerButtons =
         document.getElementById("answer-buttons");
 
+    // Remove the previous question's answer buttons
     answerButtons.innerHTML = "";
 
+    // Clear the feedback message from the previous question
     document.getElementById("quiz-feedback").textContent = "";
 
+    // Hide the Next button until the user answers
     document.getElementById("next-button").style.display = "none";
 
+    // Go through each answer in the current question
+    // answer = the answer text
+    // index = the answer's position in the array (starting from 0)
     question.answers.forEach((answer, index) => {
 
+        // Create a new HTML button for each answer
         const button = document.createElement("button");
 
+        // Display the answer text inside the button
         button.textContent = answer;
 
+        // Add a CSS class so the button can be styled
         button.classList.add("answer-button");
 
+        // When the user clicks the button, check their selected answer
+        // Pass the answer's index and the button itself to selectAnswer()
         button.onclick = function() {
             selectAnswer(index, button);
         };
 
+        // Add the newly created button to the webpage
         answerButtons.appendChild(button);
 
     });
@@ -181,63 +243,93 @@ function showQuestion() {
 }
 
 
-/* Check the selected answer */
+/* ============================= */
+/* CHECK THE SELECTED ANSWER     */
+/* ============================= */
 
 function selectAnswer(selected, selectedButton) {
 
+    // Check whether the user has already answered this question
     if (answered) {
+
+        // Stop the function to prevent multiple answers
         return;
     }
 
+    // Mark the question as answered
     answered = true;
 
+    // Retrieve the index of the correct answer from the questions array
     const correctAnswer = questions[currentQuestion].correct;
 
+    // Find all answer buttons currently displayed on the webpage
     const buttons = document.querySelectorAll(".answer-button");
 
+    // Go through every answer button
     buttons.forEach((button, index) => {
 
+        // Disable all buttons so the user cannot select another answer
         button.disabled = true;
 
+        // Check whether this button represents the correct answer
         if (index === correctAnswer) {
+
+            // Add the "correct" CSS class to highlight the correct answer
             button.classList.add("correct");
         }
 
     });
 
+    // Compare the user's selected answer with the correct answer
     if (selected === correctAnswer) {
 
+        // Increase the user's score by 1 for a correct answer
         score++;
 
+        // Display a positive feedback message
         document.getElementById("quiz-feedback").textContent =
             "Correct! Well done!";
 
     } else {
 
+        // Highlight the button selected by the user as incorrect
         selectedButton.classList.add("wrong");
 
+        // Inform the user that their answer was incorrect
+        // The correct answer is already highlighted above
         document.getElementById("quiz-feedback").textContent =
             "Not quite! The correct answer is highlighted.";
 
     }
 
+    // Display the Next button so the user can continue the quiz
     document.getElementById("next-button").style.display = "inline-block";
 
 }
 
 
-/* Move to the next question */
 
+
+/* ============================= */
+/* MOVE TO THE NEXT QUESTION      */
+/* ============================= */
+
+// Function that moves the quiz to the next question
 function nextQuestion() {
 
+    // Increase the current question number by 1
     currentQuestion++;
 
+    // Check whether there are still questions remaining
+    // questions.length tells us the total number of questions
     if (currentQuestion < questions.length) {
 
+        // If there are more questions, display the next one
         showQuestion();
 
     } else {
 
+        // If all questions have been answered, display the final results
         showResults();
 
     }
@@ -245,37 +337,53 @@ function nextQuestion() {
 }
 
 
-/* Display final score */
+/* ============================= */
+/* DISPLAY FINAL SCORE           */
+/* ============================= */
 
+// Function that displays the user's final quiz results
 function showResults() {
 
+    // Change the question heading to show that the quiz is completed
     document.getElementById("question").textContent =
         "Quiz Completed!";
 
+    // Remove all answer buttons from the webpage
     document.getElementById("answer-buttons").innerHTML = "";
 
+    // Display the user's final score out of 10
+    // Combines the score variable with the text
     document.getElementById("quiz-feedback").textContent =
         "You scored " + score + " out of 10!";
 
+    // Change the Next button's text to "Try Again"
     document.getElementById("next-button").textContent =
         "Try Again";
 
+    // Make the button visible so the user can restart the quiz
     document.getElementById("next-button").style.display =
         "inline-block";
 
+    // Set up what happens when the user clicks "Try Again"
     document.getElementById("next-button").onclick = function() {
 
+        // Change the button's text back to "Next Question →"
         document.getElementById("next-button").textContent =
             "Next Question →";
 
+        // Restore the button's original function
+        // Clicking it will now move to the next question
         document.getElementById("next-button").onclick =
             nextQuestion;
 
+        // Restart the quiz from the first question
+        // Also resets the user's score to 0
         startQuiz();
 
     };
 
 }
+
 
 
 /* ============================= */
@@ -347,40 +455,62 @@ const facts = [
 ];
 
 
-/* Display the three facts */
 
+/* ============================= */
+/* DISPLAY THE THREE FACTS       */
+/* ============================= */
+
+// Stores the position of the first fact currently being displayed
+// Starts at 0, which represents the first fact in the array
 let factIndex = 0;
 
+
+// Function that displays three fact cards on the webpage
 function displayFacts() {
 
+    // Find the HTML container where the fact cards will appear
     const container =
         document.getElementById("facts-container");
 
 
-     // Stop if this page does not have the facts section
+    // Stop if this page does not have the facts section
+    // This prevents JavaScript errors on other pages
     if (!container) {
+
+        // Exit the function if the container cannot be found
         return;
     }
 
+    // Clear the previous three fact cards before displaying new ones
     container.innerHTML = "";
 
     // Keep the rest of your existing code here
 
 
+    // Repeat the code three times to display three fact cards
     for (let i = 0; i < 3; i++) {
 
+        // Get the current fact from the facts array
+        // factIndex determines the starting fact
+        // + i moves to the next fact
+        // % facts.length allows the slider to loop back to the beginning
         const fact = facts[(factIndex + i) % facts.length];
 
+        // Create a new HTML div element for the fact card
         const card = document.createElement("div");
 
+        // Add a CSS class to style the fact card
         card.classList.add("fact-card");
 
+        // Add the fact's icon, title and description inside the card
+        // Template literals (`) allow us to insert variables using ${}
         card.innerHTML = `
             <div class="fact-icon">${fact.icon}</div>
             <h3>${fact.title}</h3>
             <p>${fact.text}</p>
         `;
 
+        // Add the completed fact card to the facts container
         container.appendChild(card);
 
     }
@@ -388,94 +518,151 @@ function displayFacts() {
 }
 
 
-/* Move the conveyor belt */
+/* ============================= */
+/* MOVE THE CONVEYOR BELT        */
+/* ============================= */
 
+// Function that moves the fact slider forwards or backwards
 function moveFacts(direction) {
 
+    // Update the starting fact position
+    // direction = 1 moves forward
+    // direction = -1 moves backwards
+    // % facts.length makes the slider loop continuously
     factIndex = (factIndex + direction + facts.length)
                 % facts.length;
 
+    // Refresh the three displayed fact cards
     displayFacts();
 
 }
 
 
-/* Load the facts when the page opens */
+/* ============================= */
+/* LOAD FACTS WHEN PAGE OPENS    */
+/* ============================= */
 
+// Automatically display the first three facts when the page loads
 displayFacts();
 
 
 
+
 /* ================================= */
-/* INFRASTRUCTURE MINI QUIZ */
+/* INFRASTRUCTURE MINI QUIZ          */
 /* ================================= */
 
+// Find all HTML elements containing an infrastructure quiz question
 const infraQuestions = document.querySelectorAll(".infra-question");
 
+// Stores the number of correctly answered questions
+// Starts at 0
 let infraScore = 0;
+
+// Tracks how many questions the user has answered
+// Starts at 0
 let infraAnswered = 0;
 
 
-/* Check the selected answer */
+/* ================================= */
+/* CHECK THE SELECTED ANSWER         */
+/* ================================= */
 
+// Go through every question in the infrastructure quiz
 infraQuestions.forEach(question => {
 
+    // Find all answer buttons belonging to the current question
     const buttons = question.querySelectorAll(".infra-answer");
 
+    // Go through each answer button
     buttons.forEach(button => {
 
+        // Listen for a click on each answer button
         button.addEventListener("click", function() {
 
-            // Prevent answering the same question twice
+            // Prevent the user from answering the same question twice
+            // dataset.answered stores whether the question has been answered
             if (question.dataset.answered === "true") {
+
+                // Stop the function if the question was already answered
                 return;
             }
 
+            // Mark the current question as answered
             question.dataset.answered = "true";
+
+            // Increase the number of questions answered by 1
             infraAnswered++;
 
+            // Find the feedback area for the current question
             const feedback =
                 question.querySelector(".infra-feedback");
 
+            // Check whether the clicked button contains data-correct="true"
+            // "this" refers to the button that the user clicked
             const isCorrect = this.dataset.correct === "true";
 
+            // Check whether the selected answer is correct
             if (isCorrect) {
 
+                // Increase the user's score by 1
                 infraScore++;
 
+                // Add the "correct" CSS class to highlight the selected answer
                 this.classList.add("correct");
 
+                // Display a positive feedback message
                 feedback.textContent = "Correct! Great job!";
 
             } else {
 
+                // Add the "wrong" CSS class to highlight the incorrect answer
                 this.classList.add("wrong");
 
+                // Inform the user that their answer was incorrect
+                // The correct answer will also be highlighted below
                 feedback.textContent =
                     "Not quite! The correct answer is highlighted.";
 
             }
 
-            // Highlight the correct answer
+            // Highlight the correct answer and disable all answer buttons
             buttons.forEach(answer => {
 
+                // Prevent the user from clicking any more answers
                 answer.disabled = true;
 
+                // Check which answer is marked as correct in the HTML
                 if (answer.dataset.correct === "true") {
+
+                    // Add the "correct" CSS class to the correct answer
                     answer.classList.add("correct");
                 }
 
             });
 
-            // Update score
+
+            /* ================================= */
+            /* UPDATE THE QUIZ SCORE            */
+            /* ================================= */
+
+            // Update the progress and score displayed on the webpage
+            // infraAnswered = number of questions answered
+            // infraScore = number of correct answers
             document.getElementById("infra-score").textContent =
                 "Your progress: " + infraAnswered +
                 "/5 questions answered | Score: " +
                 infraScore + "/5";
 
-            // Display final result
+
+            /* ================================= */
+            /* DISPLAY THE FINAL RESULT          */
+            /* ================================= */
+
+            // Check whether all 5 questions have been answered
             if (infraAnswered === 5) {
 
+                // Replace the progress message with the final quiz result
                 document.getElementById("infra-score").textContent =
                     "Quiz completed! You scored " +
                     infraScore + " out of 5!";
@@ -531,37 +718,62 @@ const infraInformation = {
 };
 
 
-/* Select an infrastructure */
 
+/* ================================= */
+/* SELECT AN INFRASTRUCTURE          */
+/* ================================= */
+
+// Find all clickable infrastructure elements in the city illustration
 const cityItems = document.querySelectorAll(".city-item");
 
+// Go through each infrastructure element
 cityItems.forEach(item => {
 
+    // Listen for a click on each infrastructure element
     item.addEventListener("click", function() {
 
-        // Remove previous selection
+        // Remove the "selected" CSS class from all city elements
+        // This ensures that only one infrastructure is highlighted at a time
         cityItems.forEach(cityItem => {
+
             cityItem.classList.remove("selected");
+
         });
 
-        // Highlight the new selection
+        // Highlight the infrastructure element that the user clicked
+        // "this" refers to the specific element that was clicked
         this.classList.add("selected");
 
-        // Get the selected infrastructure
+
+        /* ================================= */
+        /* GET THE SELECTED INFRASTRUCTURE   */
+        /* ================================= */
+
+        // Retrieve the name of the selected infrastructure from its HTML data attribute
+        // For example, data-name="airport" gives us the value "airport"
         const name = this.dataset.name;
 
+        // Find the information belonging to the selected infrastructure
+        // Uses the name to access the matching entry in the infraInformation object
         const information = infraInformation[name];
 
-        // Replace the previous information
+
+        /* ================================= */
+        /* DISPLAY INFRASTRUCTURE INFORMATION */
+        /* ================================= */
+
+        // Update the information panel's heading with the selected infrastructure's title
         document.getElementById("city-info-title").textContent =
             information.title;
 
+        // Update the information panel's paragraph with its description
         document.getElementById("city-info-text").textContent =
             information.text;
 
     });
 
 });
+
 
 
 
@@ -614,19 +826,37 @@ const timelineYears = [
 
 
 
-// Find the timeline elements
+
+// =================================
+// FIND THE TIMELINE ELEMENTS
+// =================================
+
+// Find all the clickable year elements on the timeline
 const timelineItems = document.querySelectorAll(".timeline-item");
 
+// Find the heading that displays the selected year
 const timelineHeading = document.getElementById("timeline-year");
+
+// Find the image container that displays the timeline illustration
 const timelineImage = document.querySelector(".timeline-image");
+
+// Find the paragraph that displays the year description
 const timelineDescription = document.getElementById("timeline-description");
 
+// Find the Previous Year and Next Year buttons
 const previousButton = document.getElementById("previous-year");
 const nextButton = document.getElementById("next-year");
+
+// Find the reflection section on the Be Apart page
 const reflectionSection = document.getElementById("reflection-section");
 
 
+// =================================
+// CHECK IF THE TIMELINE EXISTS
+// =================================
+
 // Only run this code on the Be Apart page
+// Check that all the required timeline elements exist
 if (
     timelineItems.length > 0 &&
     timelineHeading &&
@@ -636,72 +866,132 @@ if (
     nextButton
 ) {
 
+    // Stores the position of the currently selected year
+    // Starts at 0, representing the first year (2026)
     let selectedYear = 0;
 
 
-    // Display the selected year
+    // =================================
+    // DISPLAY THE SELECTED YEAR
+    // =================================
+
+    // Function that updates the timeline when a year is selected
     function displayTimelineYear(index) {
 
+        // Update the selected year using the given index
         selectedYear = index;
 
+        // Retrieve the information for the selected year
+        // Gets the matching information from the timelineYears array
         const yearData = timelineYears[selectedYear];
 
-        // Add a transition effect
+        // Find the main timeline content container
         const timelineContent = document.querySelector(".timeline-content");
 
+        // Add a CSS class to start the transition effect
+        // This allows the content to animate when changing years
         timelineContent.classList.add("changing");
 
+        // Wait 200 milliseconds before updating the timeline content
         setTimeout(() => {
 
-            // Update the heading
+            // Update the heading to display the selected year's title
             timelineHeading.textContent = yearData.title;
 
-            // Update the illustration symbol
+            // Update the illustration symbol or image
+            // Template literals allow us to insert the image path and year dynamically
             timelineImage.innerHTML = `
     <img src="${yearData.image}" alt="Future development in ${yearData.year}">
 `;
+
+            // Add the "final-image" CSS class only when the selected year is 2050
+            // This allows the final timeline image to have different styling
             timelineImage.classList.toggle(
                 "final-image",
                 yearData.year === "2050"
             );
 
-            // Update the description
+            // Update the description to explain what happens in the selected year
             timelineDescription.textContent = yearData.description;
-            // Show reflection section only for 2050
+
+
+            // =================================
+            // SHOW OR HIDE THE REFLECTION
+            // =================================
+
+            // Check whether the reflection section exists
             if (reflectionSection) {
+
+                // Display the reflection section only when the year is 2050
+                // For all other years, keep it hidden
                 reflectionSection.style.display =
                     yearData.year === "2050" ? "block" : "none";
             }
 
-            // Update the selected dot
+
+            // =================================
+            // UPDATE THE SELECTED TIMELINE DOT
+            // =================================
+
+            // Go through every year on the timeline
             timelineItems.forEach((item, i) => {
 
+                // Add the "active" CSS class to the selected year
+                // Remove it from all other years
                 item.classList.toggle("active", i === selectedYear);
 
             });
 
-            // Update button states
+
+            // =================================
+            // UPDATE BUTTON STATES
+            // =================================
+
+            // Disable the Previous button when the first year is selected
             previousButton.disabled = selectedYear === 0;
+
+            // Disable the Next button when the final year is selected
             nextButton.disabled = selectedYear === timelineYears.length - 1;
 
-            // Change the final button text for 2050
+
+            // =================================
+            // CHANGE THE FINAL BUTTON TEXT
+            // =================================
+
+            // Check whether the final year has been selected
             if (selectedYear === timelineYears.length - 1) {
+
+                // Change the button text when the visitor reaches the final year
                 nextButton.textContent = "Final Year";
+
             } else {
+
+                // Display the normal Next Year button text
                 nextButton.textContent = "Next Year →";
+
             }
 
+            // Remove the "changing" CSS class after the content has updated
+            // This allows the transition effect to finish
             timelineContent.classList.remove("changing");
 
         }, 200);
+
     }
 
 
-    // Allow visitors to click a year
+    // =================================
+    // ALLOW VISITORS TO CLICK A YEAR
+    // =================================
+
+    // Go through every clickable year on the timeline
     timelineItems.forEach((item, index) => {
 
+        // Listen for clicks on each timeline year
         item.addEventListener("click", function() {
 
+            // Display the year that the visitor clicked
+            // index represents the selected year's position in the array
             displayTimelineYear(index);
 
         });
@@ -709,31 +999,50 @@ if (
     });
 
 
-    // Previous year button
+    // =================================
+    // PREVIOUS YEAR BUTTON
+    // =================================
+
+    // Listen for clicks on the Previous Year button
     previousButton.addEventListener("click", function() {
 
+        // Check that the visitor is not already at the first year
         if (selectedYear > 0) {
+
+            // Move one position backwards in the timeline
             displayTimelineYear(selectedYear - 1);
+
         }
 
     });
 
 
-    // Next year button
+    // =================================
+    // NEXT YEAR BUTTON
+    // =================================
+
+    // Listen for clicks on the Next Year button
     nextButton.addEventListener("click", function() {
 
+        // Check that the visitor has not reached the final year
         if (selectedYear < timelineYears.length - 1) {
+
+            // Move one position forwards in the timeline
             displayTimelineYear(selectedYear + 1);
+
         }
 
     });
 
 
-    // Display 2026 when the page first opens
+    // =================================
+    // INITIALISE THE TIMELINE
+    // =================================
+
+    // Automatically display the first year (2026) when the page opens
     displayTimelineYear(0);
 
 }
-
 
 
 
@@ -848,15 +1157,29 @@ const innovatorQuestions = [
 
 
 
+
 /* ================================= */
 /* INNOVATOR QUIZ - QUESTION DISPLAY */
 /* ================================= */
 
+// Find the main HTML container for the innovator quiz
 const quizContainer = document.getElementById("innovator-quiz-container");
 
+// Stores the position of the current question
+// Starts at 0, representing the first question
 let innovatorCurrentQuestion = 0;
+
+// Stores the personality type selected by the user
+// null means that the user has not selected an answer yet
 let innovatorSelectedAnswer = null;
 
+
+// =================================
+// INNOVATOR PERSONALITY SCORES
+// =================================
+
+// Stores the points for each of the four innovator personality types
+// All scores start at 0
 let innovatorScores = {
     green: 0,
     engineer: 0,
@@ -864,100 +1187,209 @@ let innovatorScores = {
     systems: 0
 };
 
+
+// =================================
+// CHECK IF THE QUIZ EXISTS
+// =================================
+
+// Only run this code if the innovator quiz container exists
+// Prevents errors on other pages that do not contain this quiz
 if (quizContainer) {
 
 
-    // HTML elements
+    // =================================
+    // FIND THE HTML ELEMENTS
+    // =================================
+
+    // Find the heading where the current question will appear
     const questionHeading = document.getElementById("innovator-question");
+
+    // Find the container where the answer buttons will appear
     const answersContainer = document.getElementById("innovator-answers");
+
+    // Find the button used to move to the next question
     const nextButton = document.getElementById("innovator-next");
+
+    // Find the element that displays the current question number
     const questionNumber = document.getElementById("quiz-question-number");
+
+    // Find the element that displays the progress percentage
     const progressPercentage = document.getElementById("quiz-progress-percentage");
+
+    // Find the visual progress bar that fills as the user progresses
     const progressFill = document.getElementById("quiz-progress-fill");
 
-    // Display a question
+
+    // =================================
+    // DISPLAY A QUESTION
+    // =================================
+
+    // Function that displays the current question and its answers
     function displayInnovatorQuestion() {
 
+        // Retrieve the information for the current question
+        // Uses innovatorCurrentQuestion to access the correct position in the array
         const questionData = innovatorQuestions[innovatorCurrentQuestion];
 
+        // Reset the selected answer whenever a new question appears
         innovatorSelectedAnswer = null;
 
+        // Display the current question's text
         questionHeading.textContent = questionData.question;
 
+
+        // =================================
+        // UPDATE QUESTION NUMBER
+        // =================================
+
+        // Display the current question number and total number of questions
+        // +1 is used because array positions start at 0
         questionNumber.textContent =
             `Question ${innovatorCurrentQuestion + 1} of ${innovatorQuestions.length}`;
 
+
+        // =================================
+        // UPDATE QUIZ PROGRESS
+        // =================================
+
+        // Calculate the percentage of quiz progress completed
+        // Divide the current question number by the total number of questions
         const progress = ((innovatorCurrentQuestion + 1) / innovatorQuestions.length) * 100;
 
+        // Display the progress percentage as text
         progressPercentage.textContent = `${progress}%`;
+
+        // Update the width of the progress bar
+        // This visually shows how far the user has progressed
         progressFill.style.width = `${progress}%`;
 
+
+        // =================================
+        // CREATE THE ANSWER BUTTONS
+        // =================================
+
+        // Remove the previous question's answer buttons
         answersContainer.innerHTML = "";
 
+        // Go through all the possible answers for the current question
         questionData.answers.forEach(answer => {
 
+            // Create a new HTML button for each answer
             const answerButton = document.createElement("button");
 
+            // Assign the CSS class used to style the answer button
             answerButton.className = "quiz-answer";
 
+            // Insert the answer's icon and text into the button
+            // Template literals allow variables to be inserted using ${}
             answerButton.innerHTML = `
                 <span class="answer-icon">${answer.icon}</span>
                 <span>${answer.text}</span>
             `;
 
+
+            // =================================
+            // HANDLE ANSWER SELECTION
+            // =================================
+
+            // Listen for clicks on the answer button
             answerButton.addEventListener("click", function() {
 
-                // Remove previous selection
+                // Remove the "selected" CSS class from all answer buttons
+                // This ensures that only one answer is highlighted at a time
                 document.querySelectorAll(".quiz-answer").forEach(button => {
+
                     button.classList.remove("selected");
+
                 });
 
-                // Highlight selected answer
+                // Highlight the answer button that the user clicked
                 answerButton.classList.add("selected");
 
+                // Store the personality type associated with the selected answer
                 innovatorSelectedAnswer = answer.type;
 
+                // Enable the Next button after an answer has been selected
                 nextButton.disabled = false;
+
             });
 
+            // Add the completed answer button to the webpage
             answersContainer.appendChild(answerButton);
 
         });
 
+
+        // =================================
+        // RESET THE NEXT BUTTON
+        // =================================
+
+        // Disable the Next button until the user selects an answer
         nextButton.disabled = true;
 
+        // Check whether the current question is the final question
         if (innovatorCurrentQuestion === innovatorQuestions.length - 1) {
+
+            // Change the button text to allow the user to view their personality result
             nextButton.textContent = "See My Result →";
+
         } else {
+
+            // Display the normal Next Question button text
             nextButton.textContent = "Next Question →";
+
         }
+
     }
 
-    // Next button
+
+    // =================================
+    // NEXT BUTTON
+    // =================================
+
+    // Listen for clicks on the Next Question button
     nextButton.addEventListener("click", function() {
 
+        // Check whether the user has selected an answer
         if (innovatorSelectedAnswer === null) {
+
+            // Stop the function if no answer has been selected
             return;
         }
 
-        // Add one point to the selected personality
+        // Add one point to the personality type selected by the user
+        // Uses the selected answer's type to update the correct score
         innovatorScores[innovatorSelectedAnswer]++;
 
+
+        // =================================
+        // MOVE TO THE NEXT QUESTION
+        // =================================
+
+        // Check whether there are more questions remaining
         if (innovatorCurrentQuestion < innovatorQuestions.length - 1) {
 
+            // Increase the question counter by 1
             innovatorCurrentQuestion++;
 
+            // Display the next question and its answers
             displayInnovatorQuestion();
 
         } else {
 
+            // If all questions have been answered, display the personality results
             displayInnovatorResults();
 
         }
 
     });
 
-    // Start quiz
+
+    // =================================
+    // START THE QUIZ
+    // =================================
+
+    // Automatically display the first question when the quiz loads
     displayInnovatorQuestion();
 
 }
@@ -1010,32 +1442,43 @@ const innovatorProfiles = {
 /* INNOVATOR QUIZ - RESULTS DISPLAY */
 /* ================================= */
 
+// Function that calculates and displays the user's quiz results
 function displayInnovatorResults() {
 
+    // Find the HTML elements needed to display the results
     const resultsSection = document.getElementById("innovator-results");
     const resultsContainer = document.getElementById("results-container");
     const quizContainer = document.getElementById("innovator-quiz-container");
     const progressContainer = document.querySelector(".quiz-progress");
 
-    // Find the highest score
+    // Find the highest score among the four personality types
+    // Object.values() gets all the scores from the innovatorScores object
+    // Math.max() finds the largest score
     const highestScore = Math.max(...Object.values(innovatorScores));
 
-    // Find every personality that achieved the highest score
+    // Find every personality type that has the highest score
+    // This allows the quiz to display multiple results if there is a tie
     const winningTypes = Object.keys(innovatorScores).filter(type => {
         return innovatorScores[type] === highestScore;
     });
 
-    // Clear previous results
+    // Clear any previous results before displaying new ones
     resultsContainer.innerHTML = "";
 
-    // Display each winning personality
+    // Go through each winning personality type
     winningTypes.forEach(type => {
 
+        // Find the information belonging to the winning personality
         const profile = innovatorProfiles[type];
 
+        // Create a new HTML div to hold the result
         const resultCard = document.createElement("div");
+
+        // Give the result card its CSS class for styling
         resultCard.className = "result-card";
 
+        // Insert the personality image, title, description and information
+        // Template literals allow JavaScript variables to be inserted using ${}
         resultCard.innerHTML = `
             <img src="${profile.image}" alt="${profile.title}">
 
@@ -1054,33 +1497,45 @@ function displayInnovatorResults() {
             </div>
         `;
 
+        // Add the completed result card to the results container
         resultsContainer.appendChild(resultCard);
 
     });
 
-    // Hide the quiz and show the results
+    // Hide the quiz questions after the user finishes
     quizContainer.style.display = "none";
+
+    // Hide the quiz progress bar
     progressContainer.style.display = "none";
+
+    // Make the results section visible
     resultsSection.style.display = "block";
 
-    // Scroll to the results
+    // Automatically scroll down to the results section
     resultsSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+        behavior: "smooth", // Makes the scrolling smooth
+        block: "start"      // Aligns the results section to the top
     });
 
 }
 
-// Restart the quiz
+// =================================
+// RESTART THE INNOVATOR QUIZ
+// =================================
+
+// Find the restart button in the HTML
 const restartQuizButton = document.getElementById("restart-innovator-quiz");
 
+// Only add the click event if the restart button exists
 if (restartQuizButton) {
 
+    // Run this code when the user clicks the restart button
     restartQuizButton.addEventListener("click", function() {
 
-        // Reset question and scores
+        // Reset the quiz so it starts from the first question
         innovatorCurrentQuestion = 0;
 
+        // Reset all personality scores back to zero
         innovatorScores = {
             green: 0,
             engineer: 0,
@@ -1088,15 +1543,19 @@ if (restartQuizButton) {
             systems: 0
         };
 
-        // Show the quiz again
+        // Hide the results section
         document.getElementById("innovator-results").style.display = "none";
+
+        // Show the quiz questions again
         document.getElementById("innovator-quiz-container").style.display = "block";
+
+        // Show the progress bar again
         document.querySelector(".quiz-progress").style.display = "block";
 
-        // Reset the progress bar and question
+        // Display the first question and reset the progress bar
         displayInnovatorQuestion();
 
-        // Return to the quiz
+        // Smoothly scroll back to the quiz
         document.querySelector(".innovator-quiz").scrollIntoView({
             behavior: "smooth",
             block: "start"
@@ -1105,6 +1564,7 @@ if (restartQuizButton) {
     });
 
 }
+
 
 
 
