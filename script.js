@@ -1705,71 +1705,129 @@ const buildings = {
 };
 
 
-// Create City Map
+
+// =================================
+// CREATE THE INTERACTIVE CITY MAP
+// =================================
+
+// Find the HTML element where the city map will be created
 const gameMap = document.getElementById("game-map");
 
+// Only run this code if the city map exists on the current page
 if (gameMap) {
 
+    // Store the tile numbers that should become water
+    // These numbers represent the last row of the 8x8 map
     const waterTiles = [56, 57, 58, 59, 60, 61, 62, 63];
 
+    // Create 64 tiles to form an 8x8 city map
+    // The loop starts at 0 and stops before reaching 64
     for (let i = 0; i < 64; i++) {
 
+        // Create a new HTML button for each map tile
         let tile = document.createElement("button");
 
+        // Give the tile a CSS class so it can be styled
         tile.className = "tile";
+
+        // Store the building information for this tile
+        // An empty string means no building has been placed yet
         tile.dataset.building = "";
+
+        // Set the default terrain type of each tile to grass
         tile.dataset.terrain = "grass";
 
-        // Add water terrain
+        // Check whether the current tile number is in the waterTiles array
+        // includes() returns true if the number is found in the array
         if (waterTiles.includes(i)) {
+
+            // Add a CSS class to make this tile look like water
             tile.classList.add("terrain-water");
+
+            // Change the tile's terrain information from grass to water
             tile.dataset.terrain = "water";
         }
 
+        // Allow the user to interact with the tile by clicking it
         tile.onclick = function () {
+
+            // Call placeBuilding() to handle placing a building on this tile
+            // The tile itself is passed into the function
             placeBuilding(tile);
         };
 
+        // Add the completed tile to the city map
         gameMap.appendChild(tile);
     }
 
 }
 
 
+
+
+/* ================================= */
+/* SELECT A BUILDING */
+/* ================================= */
+
+// Function that runs when the user selects a building
 function selectBuilding(building) {
 
+    // Save the selected building in the selectedBuilding variable
     selectedBuilding = building;
 
+    // Update the text on the page to show which building was selected
     document.getElementById("selected").innerText =
         "Selected: " + building;
 
+    // Find all the building selection buttons
     let buttons = document.querySelectorAll(".buildings button");
 
+    // Go through every building button
     buttons.forEach(function(button) {
+
+        // Remove the active class from all buttons
+        // This removes the highlight from the previously selected building
         button.classList.remove("active");
     });
 
-    // Highlight the selected building
+    // Find the button that matches the building selected by the user
+    // The template literal inserts the building name into the selector
     let selectedButton = document.querySelector(
         `.buildings button[onclick="selectBuilding('${building}')"]`
     );
 
+    // Check whether the matching button exists
     if (selectedButton) {
+
+        // Highlight the selected building using the active CSS class
         selectedButton.classList.add("active");
     }
 
+    // Display information about the selected building
     showBuildingInfo(building);
 
 }
 
+/* ================================= */
+/* DISPLAY BUILDING INFORMATION */
+/* ================================= */
+
+// Function that displays information about a selected building
 function showBuildingInfo(buildingName) {
 
+    // Find the information belonging to the selected building
+    // The buildingName is used to look up the matching entry in the buildings object
     let building = buildings[buildingName];
 
+    // Stop the function if the building does not exist
+    // This prevents errors when information cannot be found
     if (!building) return;
 
+    // Find the HTML container where building information will appear
     let info = document.getElementById("building-info");
 
+    // Display the selected building's information using HTML
+    // Template literals allow us to insert values from the buildings object
     info.innerHTML = `
         <h3>${building.emoji} ${buildingName}</h3>
 
@@ -1788,136 +1846,268 @@ function showBuildingInfo(buildingName) {
 }
 
 
+
+// =================================
+// PLACE OR REMOVE BUILDINGS
+// =================================
+
+// Function that runs when the user clicks a tile on the city map
 function placeBuilding(tile) {
 
-    // Remove a building
+    // =================================
+    // REMOVE A BUILDING
+    // =================================
+
+    // Check whether the user selected the remove option
     if (selectedBuilding === "remove") {
+
+        // Find out which building is currently on the clicked tile
         let oldName = tile.dataset.building;
 
+        // Check whether the tile is empty
         if (oldName === "") {
+
+            // Display a message because there is nothing to remove
             showMessage("Nothing to remove!");
-            return;
+            return; // Stop the function
         }
 
+        // Retrieve the information about the building being removed
         let old = buildings[oldName];
 
+        // Refund half of the original building cost
+        // Math.floor() rounds the result down to a whole number
         money += Math.floor(old.cost / 2);
+
+        // Subtract the removed building's points from the total score
         games_score -= old.points;
 
+        // Remove the building's emoji from the tile
         tile.innerText = "";
+
+        // Clear the building information stored in the tile
         tile.dataset.building = "";
 
+        // Recalculate the city's statistics after removing the building
         recalculateCity();
+
+        // Update the statistics displayed on the screen
         updateStats();
+
+        // Check whether the player has completed a mission
         checkMission();
 
+        // Tell the user that the building was successfully removed
         showMessage("Building removed!");
+
+        // Stop the function so the placement code does not run
         return;
     }
 
 
-    // Prevent building on water
+    // =================================
+    // CHECK WHETHER THE TILE CAN BE USED
+    // =================================
+
+    // Prevent the user from placing buildings on water
     if (tile.dataset.terrain === "water") {
         showMessage("You cannot build on water!");
-        return;
+        return; // Stop if the tile is water
     }
 
-    // Prevent buildings on reserved road tiles
+    // Prevent normal buildings from being placed on reserved road tiles
+    // Roads are only allowed on these tiles
     if (tile.dataset.terrain === "road" && selectedBuilding !== "road") {
         showMessage("This tile is reserved for roads!");
         return;
     }
 
-    // Allow roads to be placed on road terrain
+    // Check whether the user is trying to place a road
+    // on a tile that is already marked as road terrain
     if (tile.dataset.terrain === "road" && selectedBuilding === "road") {
         showMessage("This is already a road tile!");
         return;
     }
-    
-    
-    // Check if tile is occupied
+
+
+    // =================================
+    // CHECK WHETHER THE TILE IS OCCUPIED
+    // =================================
+
+    // Check whether the tile already contains a building
     if (tile.dataset.building !== "") {
         showMessage("This square is occupied!");
-        return;
+        return; // Stop if another building is already there
     }
 
+    // Find the information for the building selected by the user
     let building = buildings[selectedBuilding];
 
-    // Check if player has enough money
+
+    // =================================
+    // CHECK THE PLAYER'S MONEY
+    // =================================
+
+    // Check whether the player has enough money to afford the building
     if (money < building.cost) {
         showMessage("Not enough money!");
-        return;
+        return; // Stop if the player cannot afford it
     }
 
-    // Spend money and receive income
+
+    // =================================
+    // UPDATE MONEY AND SCORE
+    // =================================
+
+    // Subtract the building's cost from the player's money
     money -= building.cost;
+
+    // Add the income earned from the building
     money += building.income;
 
-    // Add points
+    // Add the building's points to the player's total score
     games_score += building.points;
 
-    // Place building
+
+    // =================================
+    // PLACE THE BUILDING
+    // =================================
+
+    // Display the building's emoji on the selected tile
     tile.innerText = building.emoji;
+
+    // Store the building's name in the tile's dataset
+    // This helps the game identify which building is on each tile
     tile.dataset.building = selectedBuilding;
 
+
+    // =================================
+    // UPDATE THE CITY
+    // =================================
+
+    // Recalculate the city's statistics after placing the building
     recalculateCity();
+
+    // Refresh the statistics displayed on the screen
     updateStats();
+
+    // Check whether the player has completed a mission
     checkMission();
 
+    // Display a message confirming that the building was placed
     showMessage("You built a " + selectedBuilding + "!");
 }
 
+
+// =================================
+// UPDATE CITY STATISTICS
+// =================================
+
+// Function that refreshes the player's statistics on the screen
 function updateStats() {
+
+    // Display the player's current amount of money
     document.getElementById("money").innerText = money;
+
+    // Display the player's current game score
     document.getElementById("score").innerText = games_score;
 
+    // Display the city's current happiness level
     document.getElementById("happiness").innerText = happiness;
+
+    // Display the city's current population
     document.getElementById("population").innerText = population;
 
-    // Update happiness progress bar
+
+    // =================================
+    // UPDATE HAPPINESS PROGRESS BAR
+    // =================================
+
+    // Find the happiness progress bar in the HTML
     let bar = document.getElementById("happiness-bar");
 
+    // Change the width of the progress bar based on the happiness level
+    // For example, 70 happiness means the bar will be 70% wide
     bar.style.width = happiness + "%";
 
+
+    // Change the progress bar's colour depending on the happiness level
+
+    // Green: Happiness is 80 or higher
     if (happiness >= 80) {
         bar.style.backgroundColor = "#4caf50";
+
+    // Orange: Happiness is between 40 and 79
     } else if (happiness >= 40) {
         bar.style.backgroundColor = "#ff9800";
+
+    // Red: Happiness is below 40
     } else {
         bar.style.backgroundColor = "#f44336";
     }
 
+
+    // Update the building buttons based on the player's current game information
     updateBuildingButtons();
 }
 
 
+
+// =================================
+// UPDATE BUILDING BUTTONS
+// =================================
+
+// Function that checks whether the player can afford each building
 function updateBuildingButtons() {
 
+    // Find all buttons inside the building categories
+    // Only select buttons that use selectBuilding() in their onclick attribute
     let buttons = document.querySelectorAll(
         ".building-category button[onclick^='selectBuilding']"
     );
 
+    // Go through every building selection button
     buttons.forEach(function(button) {
 
+        // Read the button's onclick attribute and find the building name
+        // The regular expression extracts the name from selectBuilding('name')
         let match = button.getAttribute("onclick").match(/selectBuilding\('(.+)'\)/);
 
+        // If no building name is found, skip this button
         if (!match) return;
 
+        // Store the extracted building name
         let buildingName = match[1];
 
+        // Check whether this is the remove button
         if (buildingName === "remove") {
+
+            // The remove button does not require money
+            // Therefore, remove the unaffordable class if it exists
             button.classList.remove("unaffordable");
+
+            // Skip the remaining checks for this button
             return;
         }
 
+        // Retrieve the information about the current building
         let building = buildings[buildingName];
 
+        // Stop checking this button if the building information does not exist
         if (!building) return;
 
+        // Check whether the player's money is lower than the building's cost
         if (money < building.cost) {
+
+            // Add the unaffordable class to visually indicate
+            // that the player cannot currently afford this building
             button.classList.add("unaffordable");
+
         }
         else {
+
+            // Remove the unaffordable class when the player has enough money
+            // This allows the button to return to its normal appearance
             button.classList.remove("unaffordable");
         }
 
@@ -1925,89 +2115,185 @@ function updateBuildingButtons() {
 }
 
 
+
+// =================================
+// DISPLAY GAME MESSAGES
+// =================================
+
+// Function that displays a message to the player
 function showMessage(text) {
+
+    // Find the message element in the HTML
+    // Replace its current text with the new message
     document.getElementById("message").innerText = text;
 }
 
+
+// =================================
+// RESET THE GAME
+// =================================
+
+// Function that restarts the city-building game
 function resetGame() {
+
+    // Reset the player's money to the starting amount
     money = 500;
+
+    // Reset the player's score to zero
     games_score = 0;
+
+    // Reset the city's happiness to 50
     happiness = 50;
+
+    // Reset the city's population to zero
     population = 0;
+
+    // Set the selected building back to house
     selectedBuilding = "house";
 
+
+    // Find all the tiles on the city map
     let tiles = document.querySelectorAll(".tile");
 
+    // Go through every tile on the map
     tiles.forEach(function (tile) {
+
+        // Remove any building emoji displayed on the tile
         tile.innerText = "";
+
+        // Clear the building information stored in the tile
         tile.dataset.building = "";
     });
 
+
+    // Refresh the player's statistics
     updateStats();
+
+    // Check the missions again after resetting the game
     checkMission();
 
+    // Update the selected building text on the screen
     document.getElementById("selected").innerText =
         "Selected: house";
 
+    // Display a message confirming that the game has restarted
     showMessage("Game restarted!");
 }
 
+
+// =================================
+// RECALCULATE CITY STATISTICS
+// =================================
+
+// Function that recalculates the city's happiness and population
 function recalculateCity() {
+
+    // Start happiness at 50 before calculating building effects
     happiness = 50;
+
+    // Reset population before counting the buildings again
     population = 0;
 
+
+    // Find all the tiles on the city map
     let tiles = document.querySelectorAll(".tile");
 
+    // Go through every tile to check whether it contains a building
     tiles.forEach(function (tile) {
+
+        // Retrieve the name of the building stored on this tile
         let name = tile.dataset.building;
 
+        // Check whether the tile contains a building
         if (name !== "") {
+
+            // Add the building's happiness value to the city's happiness
             happiness += buildings[name].happiness;
+
+            // Add the building's population value to the city's population
             population += buildings[name].population;
         }
     });
 
+
     // Keep happiness between 0 and 100
+    // Math.min() prevents happiness from going above 100
+    // Math.max() prevents happiness from going below 0
     happiness = Math.max(0, Math.min(100, happiness));
 }
 
+
+// =================================
+// CHECK CITY MISSIONS
+// =================================
+
+// Function that checks whether the player has completed each mission
 function checkMission() {
+
+    // Assume the city does not have a hospital yet
     let hasHospital = false;
+
+    // Assume the city does not have a school yet
     let hasSchool = false;
 
+
+    // Find all the tiles on the city map
     let tiles = document.querySelectorAll(".tile");
 
+    // Go through every tile to check which buildings have been placed
     tiles.forEach(function (tile) {
+
+        // Check whether the current tile contains a hospital
         if (tile.dataset.building === "hospital") {
+
+            // Change hasHospital to true if a hospital is found
             hasHospital = true;
         }
 
+        // Check whether the current tile contains a school
         if (tile.dataset.building === "school") {
+
+            // Change hasSchool to true if a school is found
             hasSchool = true;
         }
     });
 
-    // Update mission checklist
+
+    // =================================
+    // UPDATE THE MISSION CHECKLIST
+    // =================================
+
+    // Check whether the city's happiness has reached at least 80
+    // Display a tick if completed, otherwise display a cross
     document.getElementById("mission-happiness").innerText =
         (happiness >= 80 ? "✅" : "❌") +
         " Reach 80% Happiness";
 
+    // Check whether the city's population has reached at least 50
     document.getElementById("mission-population").innerText =
         (population >= 50 ? "✅" : "❌") +
         " Reach 50 Population";
 
+    // Check whether the player has built a hospital
     document.getElementById("mission-hospital").innerText =
         (hasHospital ? "✅" : "❌") +
         " Build a Hospital";
 
+    // Check whether the player has built a school
     document.getElementById("mission-school").innerText =
         (hasSchool ? "✅" : "❌") +
         " Build a School";
 
-    // Winning condition
+
+    // =================================
+    // CHECK THE WINNING CONDITION
+    // =================================
+
+    // The player wins only when ALL four conditions are true
     if (happiness >= 80 && population >= 50 &&
         hasHospital && hasSchool) {
 
+        // Display a congratulatory message when every mission is completed
         showMessage("🎉 Congratulations! Your city is thriving!");
     }
 }
@@ -2082,94 +2368,180 @@ const innovationQuestions = [
 
 ];
 
+
+// =================================
+// INNOVATION QUIZ - QUESTION DISPLAY
+// =================================
+
+// Track which question the player is currently answering
+// Starts at 0 because JavaScript arrays begin counting from 0
 let innovationCurrentQuestion = 0;
+
+// Store the player's total quiz score
 let innovationScore = 0;
+
+// Track whether the current question has already been answered
+// false means the player has not answered yet
 let innovationAnswered = false;
 
 
-// Display a question
+// =================================
+// DISPLAY A QUESTION
+// =================================
+
+// Function that displays the current question and its answer options
 function displayInnovationQuestion() {
 
+    // Retrieve the question data using the current question number
     const question = innovationQuestions[innovationCurrentQuestion];
 
+    // Display the current question number and the total number of questions
+    // +1 is used because array positions start at 0, but questions start at 1
     document.getElementById("guess-progress").textContent =
         `QUESTION ${innovationCurrentQuestion + 1} OF 5`;
 
+    // Display the image or emoji belonging to the current question
     document.getElementById("guess-image").textContent =
         question.image;
 
+    // Display the current question's text
     document.getElementById("guess-question").textContent =
         question.question;
 
+
+    // Find the HTML container where the answer buttons will appear
     const optionsContainer = document.getElementById("guess-options");
 
+    // Clear the previous question's answer buttons
     optionsContainer.innerHTML = "";
 
+
+    // Go through every answer option for the current question
+    // index stores the position of each answer in the array
     question.options.forEach((option, index) => {
 
+        // Create a new HTML button for each answer option
         const button = document.createElement("button");
 
+        // Set the button's text to the current answer option
         button.textContent = option;
 
+        // When the player clicks the button, check the selected answer
+        // Pass the answer's index to the checking function
         button.onclick = function () {
             checkInnovationAnswer(index);
         };
 
+        // Add the completed answer button to the options container
         optionsContainer.appendChild(button);
 
     });
 
+
+    // Clear any feedback left over from the previous question
     document.getElementById("guess-feedback").textContent = "";
 
+    // Hide the next button until the player answers the question
     document.getElementById("guess-next").hidden = true;
 
+    // Allow the player to answer the newly displayed question
     innovationAnswered = false;
 
 }
 
 
-// Check the selected answer
+
+// =================================
+// INNOVATION QUIZ - CHECK ANSWER
+// =================================
+
+// Function that checks whether the player's selected answer is correct
 function checkInnovationAnswer(selectedAnswer) {
 
+    // Prevent the player from answering the same question more than once
+    // Stop the function if the question has already been answered
     if (innovationAnswered) return;
 
+    // Mark the question as answered
     innovationAnswered = true;
 
+    // Retrieve the information for the current question
     const question = innovationQuestions[innovationCurrentQuestion];
 
+    // Find all answer buttons belonging to the current question
     const buttons = document.querySelectorAll("#guess-options button");
 
+    // Go through every answer button
     buttons.forEach(button => {
+
+        // Disable all answer buttons after an answer is selected
+        // This prevents the player from changing their answer
         button.disabled = true;
     });
 
+
+    // Find the HTML element where answer feedback will be displayed
     const feedback = document.getElementById("guess-feedback");
 
+
+    // =================================
+    // CHECK WHETHER THE ANSWER IS CORRECT
+    // =================================
+
+    // Compare the selected answer's index with the correct answer's index
     if (selectedAnswer === question.answer) {
 
+        // Add one point to the player's score for a correct answer
         innovationScore++;
 
+        // Display a congratulatory message and the question's explanation
         feedback.textContent = "✓ Correct! " + question.feedback;
 
+        // Change the feedback text colour to green
         feedback.style.color = "#27632a";
+
+        // Change the feedback background colour to light green
         feedback.style.backgroundColor = "#e5f5e5";
 
     } else {
 
+        // Display an incorrect answer message and the explanation
+        // No points are added for an incorrect answer
         feedback.textContent = "✗ Not quite! " + question.feedback;
 
+        // Change the feedback text colour to a reddish-brown
         feedback.style.color = "#a34820";
+
+        // Change the feedback background colour to light orange
         feedback.style.backgroundColor = "#fff0e5";
 
     }
 
+
+    // =================================
+    // STYLE THE FEEDBACK MESSAGE
+    // =================================
+
+    // Add space inside the feedback box around its text
     feedback.style.padding = "15px";
+
+    // Round the corners of the feedback box
     feedback.style.borderRadius = "8px";
 
+
+    // =================================
+    // DISPLAY THE NEXT BUTTON
+    // =================================
+
+    // Find the button used to move to the next question
     const nextButton = document.getElementById("guess-next");
 
+    // Make the next button visible after the player answers
     nextButton.hidden = false;
 
+    // Change the button text depending on whether this is the final question
+    // If the current question is number 4 (the fifth question),
+    // display "View My Results" instead of "Next Question"
     nextButton.textContent =
         innovationCurrentQuestion === 4
             ? "View My Results →"
@@ -2178,17 +2550,22 @@ function checkInnovationAnswer(selectedAnswer) {
 }
 
 
+
 // Move to the next question
 function nextInnovationQuestion() {
 
+    // Increase the question number by 1
     innovationCurrentQuestion++;
 
+    // Check if there are still questions remaining
     if (innovationCurrentQuestion < innovationQuestions.length) {
 
+        // Display the next question
         displayInnovationQuestion();
 
     } else {
 
+        // If there are no more questions, display the final results
         displayInnovationResults();
 
     }
@@ -2199,66 +2576,99 @@ function nextInnovationQuestion() {
 // Display final results
 function displayInnovationResults() {
 
+    // Change the progress text to show that the quiz is completed
     document.getElementById("guess-progress").textContent =
         "CHALLENGE COMPLETED";
 
+    // Replace the question image with a trophy emoji
     document.getElementById("guess-image").textContent = "🏆";
 
+    // Display the player's final score out of 5
     document.getElementById("guess-question").textContent =
         `You scored ${innovationScore}/5!`;
 
+    // Remove all the answer buttons because the quiz has ended
     document.getElementById("guess-options").innerHTML = "";
 
+    // Create a variable to store the player's result message
     let message;
 
+    // Give a different message depending on the player's score
     if (innovationScore === 5) {
+
+        // Message for getting every question correct
         message = "Outstanding! You're an Innovation Expert!";
+
     } else if (innovationScore >= 3) {
+
+        // Message for scoring 3 or 4 points
         message = "Well done! You have a good understanding of modern industry!";
+
     } else {
+
+        // Message for scoring fewer than 3 points
         message = "Good effort! Keep exploring the technologies shaping our future!";
+
     }
 
+    // Display the result message
     document.getElementById("guess-feedback").textContent = message;
 
+    // Get the Next Question button
     const nextButton = document.getElementById("guess-next");
 
+    // Change the button text so the player can restart the quiz
     nextButton.textContent = "Play Again ↻";
+
+    // Make the button visible
     nextButton.hidden = false;
 
 }
 
 
+
 // Restart the game
 function resetInnovationGame() {
 
+    // Reset the question counter back to the first question
     innovationCurrentQuestion = 0;
+
+    // Reset the player's score back to zero
     innovationScore = 0;
 
+    // Display the first question again
     displayInnovationQuestion();
 
 }
 
 
 // Connect the buttons and start the game
+
+// Find the Next Question button in the HTML
 const innovationNextButton = document.getElementById("guess-next");
 
+// Check whether the button exists before adding an event listener
 if (innovationNextButton) {
 
+    // Listen for a click on the Next Question button
     innovationNextButton.addEventListener("click", function () {
 
+        // Check whether the player has reached the end of the quiz
         if (innovationCurrentQuestion >= innovationQuestions.length) {
 
+            // Restart the game if all questions have been completed
             resetInnovationGame();
 
         } else {
 
+            // Otherwise, move to the next question
             nextInnovationQuestion();
 
         }
 
     });
 
+    // Display the first question when the game starts
     displayInnovationQuestion();
 
 }
