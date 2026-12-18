@@ -3,24 +3,33 @@
 <html lang="en">
 
 <head>
+    <!-- Sets the character encoding so text and symbols display correctly -->
     <meta charset="UTF-8">
+
+    <!-- Makes the website adjust to different screen sizes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the title displayed on the browser tab -->
     <title>Innovate - Innovation</title>
+
+    <!-- Connects the CSS files used to style the website -->
     <link rel="stylesheet" href="header.css">
     <link rel="stylesheet" href="innovation.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- NAVIGATION BAR: Allows visitors to move between website pages -->
     <header>
         <nav class="navbar">
 
+            <!-- Displays the website logo and name -->
             <div class="logo">
                 <img src="images/logo.jpg" alt="Website Logo">
                 <span>Innovate</span>
             </div>
 
+            <!-- Links to the different pages of the website -->
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="industry_future.html">The Future of Industry</a>
@@ -34,37 +43,42 @@
 
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- HERO SECTION: Introduces the Innovation page and its purpose -->
         <section class="innovation-hero">
 
             <div class="innovation-content">
 
+                <!-- Small heading above the main title -->
                 <p class="innovation-label">
                     DISCOVER THE POWER OF IDEAS
                 </p>
 
+                <!-- Main heading of the Innovation page -->
                 <h1>
                     Innovation For A Better Tomorrow
                 </h1>
 
+                <!-- Short description explaining what visitors can explore -->
                 <p class="innovation-description">
                     Explore groundbreaking technologies
                     that are shaping our future.
                 </p>
 
+                <!-- Clicking this button starts the Innovation Quiz -->
                 <button class="quiz-button" onclick="startQuiz()">
                     Try the Innovation Quiz →
                 </button>
 
             </div>
 
-            <!-- Network Lightbulb Illustration -->
+            <!-- NETWORK LIGHTBULB ILLUSTRATION: Displays a visual representing innovation -->
             <div class="innovation-image">
 
+                <!-- SVG is used to create the illustration directly using code -->
                 <svg viewBox="0 0 500 400"
                      xmlns="http://www.w3.org/2000/svg">
 
-                    <!-- Connecting Lines -->
+                    <!-- CONNECTING LINES: Connect the different dots to form a network -->
                     <g stroke="#f58220" stroke-width="2"
                        opacity="0.7">
 
@@ -80,7 +94,7 @@
 
                     </g>
 
-                    <!-- Network Dots -->
+                    <!-- NETWORK DOTS: Create the circular points along the connecting lines -->
                     <g fill="#ff9d32">
 
                         <circle cx="50" cy="80" r="7"/>
@@ -94,7 +108,7 @@
 
                     </g>
 
-                    <!-- Lightbulb -->
+                    <!-- LIGHTBULB: Creates the main lightbulb shape using SVG paths -->
                     <g stroke="#e87518"
                        stroke-width="9"
                        fill="#fff0d9"
@@ -107,6 +121,7 @@
                                  C305 250 330 235 340 200
                                  C355 140 320 85 250 85Z"/>
 
+                        <!-- Horizontal lines form the bottom part of the lightbulb -->
                         <path d="M205 280 L295 280"/>
                         <path d="M215 300 L285 300"/>
                         <path d="M220 320 L280 320"/>
@@ -114,12 +129,13 @@
 
                     </g>
 
-                    <!-- Bulb Filament -->
+                    <!-- FILAMENT: Creates the inner part of the lightbulb -->
                     <path d="M225 210 L250 245 L275 210"
                           stroke="#f58220"
                           stroke-width="8"
                           fill="none"/>
 
+                    <!-- Connects the filament to the bottom of the bulb -->
                     <path d="M250 245 L250 275"
                           stroke="#f58220"
                           stroke-width="8"/>
@@ -131,21 +147,26 @@
         </section>
 
 
-        <!-- QUIZ SECTION -->
+        <!-- QUIZ SECTION: Allows visitors to test their knowledge about innovation -->
         <section class="quiz-section" id="quiz">
 
+            <!-- Quiz heading and introduction -->
             <h2>Innovation Quiz</h2>
 
             <p>Test your knowledge with 10 easy questions!</p>
 
             <div class="quiz-box" id="quiz-box">
 
+                <!-- JavaScript displays the current question inside this heading -->
                 <h3 id="question">Your question will appear here.</h3>
 
+                <!-- JavaScript adds the answer buttons inside this container -->
                 <div id="answer-buttons"></div>
 
+                <!-- Displays feedback after visitors select an answer -->
                 <p id="quiz-feedback"></p>
 
+                <!-- Appears when visitors can move to the next question -->
                 <button id="next-button"
                         onclick="nextQuestion()"
                         style="display:none;">
@@ -157,11 +178,12 @@
         </section>
 
 
-        <!-- DID YOU KNOW SECTION -->
+        <!-- DID YOU KNOW SECTION: Displays interesting facts about innovation -->
         <section class="facts-section">
 
             <h2>Did You Know?</h2>
 
+            <!-- Brief introduction to the facts section -->
             <p class="facts-subtitle">
                 Discover amazing facts about technology,
                 innovation and sustainability.
@@ -169,15 +191,18 @@
 
             <div class="facts-carousel">
 
+                <!-- Left arrow moves the displayed facts backwards -->
                 <button class="arrow-button"
                         onclick="moveFacts(-1)">
                     &#10094;
                 </button>
 
+                <!-- JavaScript dynamically adds the fact cards into this container -->
                 <div class="facts-container" id="facts-container">
                     <!-- Cards added using JavaScript -->
                 </div>
 
+                <!-- Right arrow moves the displayed facts forwards -->
                 <button class="arrow-button"
                         onclick="moveFacts(1)">
                     &#10095;
@@ -185,153 +210,160 @@
 
             </div>
 
+            <!-- Instructions telling visitors how to use the slider -->
             <p class="facts-instruction">
                 Use the arrows to discover more facts!
             </p>
-            
+
         </section>
 
 
-        <!-- CITY BUILDER GAME -->
+        <!-- CITY BUILDER GAME: Allows visitors to build their own sustainable city -->
         <section class="city-builder-section city-builder">
 
             <h2>🏙️ Build Your Own Sustainable City!</h2>
 
+            <!-- Explains the objective of the game -->
             <p>
                 Put your innovation skills to the test!
                 Build a city, manage your money, and keep your citizens happy
                 while creating a sustainable future.
-            </p> 
+            </p>
 
-            <!-- Game Information -->
-
+            <!-- GAME INFORMATION: Displays the visitor's current game statistics -->
             <section class="stats">
+
+                <!-- Displays the amount of money available -->
                 <div class="stat-box">
                     <h3>💰 Money</h3>
                     <h2>$<span id="money">500</span></h2>
                 </div>
 
+                <!-- Displays the city's happiness percentage -->
                 <div class="stat-box">
                     <h3>😊 Happiness</h3>
                     <h2><span id="happiness">50</span>%</h2>
                 </div>
 
+                <!-- Displays the city's population -->
                 <div class="stat-box">
                     <h3>👥 Population</h3>
                     <h2><span id="population">0</span></h2>
                 </div>
 
+                <!-- Displays the player's accumulated points -->
                 <div class="stat-box">
                     <h3>⭐ Points</h3>
                     <h2><span id="score">0</span></h2>
                 </div>
+
             </section>
 
-      <!-- Happiness Bar -->
-      <section class="happiness-section">
-        <h3>City Happiness</h3>
+            <!-- HAPPINESS BAR: Visually shows the city's happiness level -->
+            <section class="happiness-section">
+                <h3>City Happiness</h3>
 
-        <div class="progress-bar">
-          <div id="happiness-bar"></div>
-        </div>
-      </section>
+                <div class="progress-bar">
+                    <!-- JavaScript adjusts this bar according to the happiness level -->
+                    <div id="happiness-bar"></div>
+                </div>
+            </section>
 
-      <section class="mission">
-        <h2>🎯 Your Mission</h2>
+            <!-- MISSION SECTION: Shows the goals visitors need to achieve -->
+            <section class="mission">
+                <h2>🎯 Your Mission</h2>
 
-        <p>Build a happy and sustainable city!</p>
+                <p>Build a happy and sustainable city!</p>
 
-        <p id="mission-happiness">❌ Reach 80% Happiness</p>
-        <p id="mission-population">❌ Reach 50 Population</p>
-        <p id="mission-hospital">❌ Build a Hospital</p>
-        <p id="mission-school">❌ Build a School</p>
-      </section>
+                <!-- Each mission displays whether its requirement has been completed -->
+                <p id="mission-happiness">❌ Reach 80% Happiness</p>
+                <p id="mission-population">❌ Reach 50 Population</p>
+                <p id="mission-hospital">❌ Build a Hospital</p>
+                <p id="mission-school">❌ Build a School</p>
+            </section>
 
-      <!-- Building Selection -->
-      <section>
-        
-        <h2>Choose a Building</h2>
+            <!-- BUILDING SELECTION: Groups the available buildings into categories -->
+            <section>
 
-        <div class="buildings">
+                <h2>Choose a Building</h2>
 
-        <!-- RESIDENTIAL -->
-        <div class="building-category">
-            <h3>🏠 Residential</h3>
-            <button onclick="selectBuilding('house')">🏠 House</button>
-        </div>
+                <div class="buildings">
 
-        <!-- TRANSPORTATION -->
-        <div class="building-category">
-            <h3>🚆 Transportation</h3>
-            <button onclick="selectBuilding('road')">🛣️ Road</button>
-            <button onclick="selectBuilding('port')">⚓ Port</button>
-            <button onclick="selectBuilding('airport')">✈️ Airport</button>
-            <button onclick="selectBuilding('trainStation')">🚉 Train Station</button>
-    </div>
+                    <!-- RESIDENTIAL: Buildings used for housing citizens -->
+                    <div class="building-category">
+                        <h3>🏠 Residential</h3>
+                        <button onclick="selectBuilding('house')">🏠 House</button>
+                    </div>
 
-    <!-- PUBLIC SERVICES -->
-    <div class="building-category">
-        <h3>🏥 Public Services</h3>
-        <button onclick="selectBuilding('hospital')">🏥 Hospital</button>
-        <button onclick="selectBuilding('school')">🏫 School</button>
-        <button onclick="selectBuilding('park')">🌳 Park</button>
-    </div>
+                    <!-- TRANSPORTATION: Buildings that help people and goods move around -->
+                    <div class="building-category">
+                        <h3>🚆 Transportation</h3>
+                        <button onclick="selectBuilding('road')">🛣️ Road</button>
+                        <button onclick="selectBuilding('port')">⚓ Port</button>
+                        <button onclick="selectBuilding('airport')">✈️ Airport</button>
+                        <button onclick="selectBuilding('trainStation')">🚉 Train Station</button>
+                    </div>
 
-    <!-- INDUSTRY AND ENERGY -->
-    <div class="building-category">
-        <h3>🏭 Industry & Energy</h3>
-        <button onclick="selectBuilding('factory')">🏭 Factory</button>
-        <button onclick="selectBuilding('powerPlant')">⚡ Power Plant</button>
-    </div>
+                    <!-- PUBLIC SERVICES: Facilities that support the community -->
+                    <div class="building-category">
+                        <h3>🏥 Public Services</h3>
+                        <button onclick="selectBuilding('hospital')">🏥 Hospital</button>
+                        <button onclick="selectBuilding('school')">🏫 School</button>
+                        <button onclick="selectBuilding('park')">🌳 Park</button>
+                    </div>
 
-    <!-- COMMERCE -->
-    <div class="building-category">
-        <h3>🏢 Commerce</h3>
-        <button onclick="selectBuilding('mall')">🛍️ Mall</button>
-        <button onclick="selectBuilding('office')">🏢 Office</button>
-    </div>
+                    <!-- INDUSTRY AND ENERGY: Buildings related to production and electricity -->
+                    <div class="building-category">
+                        <h3>🏭 Industry & Energy</h3>
+                        <button onclick="selectBuilding('factory')">🏭 Factory</button>
+                        <button onclick="selectBuilding('powerPlant')">⚡ Power Plant</button>
+                    </div>
 
-    <!-- OTHER -->
-    <div class="building-category">
-        <h3>🧹 Other</h3>
-        <button onclick="selectBuilding('remove')">❌ Remove Building</button>
-    </div>
+                    <!-- COMMERCE: Buildings used for business and shopping -->
+                    <div class="building-category">
+                        <h3>🏢 Commerce</h3>
+                        <button onclick="selectBuilding('mall')">🛍️ Mall</button>
+                        <button onclick="selectBuilding('office')">🏢 Office</button>
+                    </div>
 
-    <div id="building-info">
-        <p>Select a building to view its information.</p>
-    </div>
+                    <!-- OTHER: Provides an option to remove an existing building -->
+                    <div class="building-category">
+                        <h3>🧹 Other</h3>
+                        <button onclick="selectBuilding('remove')">❌ Remove Building</button>
+                    </div>
 
+                    <!-- Displays information about the selected building -->
+                    <div id="building-info">
+                        <p>Select a building to view its information.</p>
+                    </div>
 
-</div>
-        
+                </div>
 
-    </section>
+            </section>
 
-      <!-- Selected Building -->
-      <p id="selected">Selected: House</p>
+            <!-- SELECTED BUILDING: Shows which building the visitor has chosen -->
+            <p id="selected">Selected: House</p>
 
-      <!-- Game Map -->
-    <section>
-        <h2>Your City</h2>
+            <!-- GAME MAP: Displays the grid where visitors can construct their city -->
+            <section>
+                <h2>Your City</h2>
 
-        <div id="game-map"></div>
+                <div id="game-map"></div>
+            </section>
 
-    </section>
+            <!-- MESSAGES: Displays instructions and updates about the game -->
+            <p id="message">Click a square to build!</p>
 
-      <!-- Messages -->
-      <p id="message">Click a square to build!</p>
+            <!-- RESET BUTTON: Restarts the game using the resetGame JavaScript function -->
+            <button onclick="resetGame()">🔄 Reset Game</button>
 
-
-      <!-- Reset Game -->  
-      <button onclick="resetGame()">🔄 Reset Game</button>
-    
-    </section> <!-- End City Builder Section -->
+        </section> <!-- End of City Builder Section -->
 
     </main>
 
-
-    <!-- JAVASCRIPT -->
+    <!-- JAVASCRIPT: Connects this HTML page to the functions that make it interactive -->
     <script src="script.js"></script>
 
 </body>
 </html>
+
