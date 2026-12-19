@@ -1,23 +1,33 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic information about the webpage -->
     <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on different screen sizes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Be Apart | Innovate</title>
+
+    <!-- Links the CSS files that control the website's appearance -->
     <link rel="stylesheet" href="header.css">
     <link rel="stylesheet" href="be_apart.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- NAVIGATION BAR: Allows visitors to move between website pages -->
     <header>
         <nav class="navbar">
+
+            <!-- Website logo and name -->
             <div class="logo">
                 <img src="images/logo.jpg" alt="Website Logo">
                 <span>Innovate</span>
             </div>
 
+            <!-- Links to the different pages of the website -->
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="industry_future.html">The Future of Industry</a>
@@ -28,7 +38,8 @@
         </nav>
     </header>
 
-    <!-- Hero Section -->
+
+    <!-- HERO SECTION: Introduces the purpose and message of this page -->
     <section class="be-apart-hero">
         <h1>The Future Starts with You</h1>
         <p>
@@ -37,7 +48,8 @@
         </p>
     </section>
 
-    <!-- Timeline Section -->
+
+    <!-- TIMELINE SECTION: Shows possible developments from 2026 to 2050 -->
     <section class="future-timeline">
 
         <h2>A Glimpse Into Tomorrow</h2>
@@ -47,9 +59,12 @@
             begins with the decisions we make today.
         </p>
 
-        <!-- Timeline Navigation -->
+
+        <!-- TIMELINE NAVIGATION: Each item represents a year visitors can select -->
         <div class="timeline">
 
+            <!-- The active class highlights the currently selected year -->
+            <!-- data-year stores the year for JavaScript to identify -->
             <div class="timeline-item active" data-year="2026">
                 <div class="timeline-dot"></div>
                 <span>2026</span>
@@ -82,41 +97,47 @@
 
         </div>
 
-        <!-- Selected Year Information -->
+
+        <!-- TIMELINE CONTENT: Displays information about the selected year -->
         <div class="timeline-content">
 
+            <!-- JavaScript updates this heading when visitors select another year -->
             <h3 id="timeline-year">2026 - The Starting Point</h3>
 
             <div class="timeline-image">
-                <!-- Illustration will go here -->
+                <!-- Illustration for the selected year can be placed here -->
             </div>
 
+            <!-- JavaScript changes this description based on the selected year -->
             <p id="timeline-description">
                 Industries begin adopting more renewable energy
                 and smarter technologies to use resources efficiently.
             </p>
 
+
+            <!-- PREVIOUS AND NEXT BUTTONS: Allow visitors to move through the timeline -->
             <div class="timeline-buttons">
                 <button id="previous-year" disabled>Previous</button>
                 <button id="next-year">Next Year</button>
             </div>
 
 
-            <!-- 2050 Reflection Section -->
+            <!-- REFLECTION SECTION: Encourages visitors to think about the future -->
             <div class="reflection-section" id="reflection-section">
 
+                <!-- Decorative heading introducing the final reflection -->
                 <div class="finale-heading">
                     <span class="finale-line"></span>
                     <h2>A Better Future Starts With Us.</h2>
                     <span class="finale-line"></span>
                 </div>
-                
+
                 <p class="finale-message">
                     The future is not simply something we wait for.
                     It is something we build together.
                 </p>
 
-
+                <!-- Visitors can write their own vision for the year 2050 -->
                 <p>What would you like the world to achieve by 2050?</p>
 
                 <textarea
@@ -125,18 +146,19 @@
                     rows="4">
                 </textarea>
 
+                <!-- Explains that the response is for personal reflection -->
                 <p class="reflection-note">
                     Your response is for personal reflection.
                 </p>
 
             </div>
 
-
         </div>
 
-        </section>
+    </section>
 
-    <!-- Innovator Personality Quiz -->
+
+    <!-- INNOVATOR PERSONALITY QUIZ: Helps visitors discover their innovator type -->
     <section class="innovator-quiz">
 
         <h2>Discover Your Inner Innovator!</h2>
@@ -146,7 +168,8 @@
             Take this quiz to discover how you could shape the future.
         </p>
 
-        <!-- Quiz Progress -->
+
+        <!-- QUIZ PROGRESS: Shows the current question and completion percentage -->
         <div class="quiz-progress">
 
             <div class="quiz-progress-info">
@@ -154,22 +177,27 @@
                 <span id="quiz-progress-percentage">10%</span>
             </div>
 
+            <!-- JavaScript updates the width of this bar as visitors answer questions -->
             <div class="quiz-progress-bar">
                 <div id="quiz-progress-fill"></div>
             </div>
 
         </div>
 
-        <!-- Quiz Question -->
+
+        <!-- QUIZ CONTAINER: Holds the current question and answer choices -->
         <div class="quiz-container" id="innovator-quiz-container">
 
+            <!-- JavaScript updates this heading for each question -->
             <h3 id="innovator-question">
                 Which activity would you enjoy most?
             </h3>
 
-            <!-- Answer Cards -->
+
+            <!-- ANSWER CARDS: Visitors select one of the four answer choices -->
             <div class="quiz-answers" id="innovator-answers">
 
+                <!-- data-type identifies which personality category the answer belongs to -->
                 <button class="quiz-answer" data-type="green">
                     <span class="answer-icon">🌱</span>
                     <span>Creating eco-friendly solutions</span>
@@ -192,7 +220,9 @@
 
             </div>
 
-            <!-- Next Button -->
+
+            <!-- NEXT BUTTON: Moves visitors to the next question -->
+            <!-- Disabled until an answer has been selected -->
             <div class="quiz-navigation">
 
                 <button id="innovator-next" disabled>
@@ -206,7 +236,7 @@
     </section>
 
 
-        <!-- Innovator Quiz Results -->
+    <!-- QUIZ RESULTS: Displays the visitor's personality type after completing the quiz -->
     <section class="innovator-results" id="innovator-results">
 
         <h2>Your Innovator Personality!</h2>
@@ -215,10 +245,12 @@
             Discover the strengths you could bring to a better future.
         </p>
 
+        <!-- JavaScript inserts the personality result and its description here -->
         <div class="results-container" id="results-container">
             <!-- Personality results will appear here -->
         </div>
 
+        <!-- Allows visitors to restart the quiz and try again -->
         <button id="restart-innovator-quiz">
             Take the Quiz Again ↻
         </button>
@@ -226,7 +258,9 @@
     </section>
 
 
+    <!-- LINKS THE JAVASCRIPT FILE THAT CONTROLS THE TIMELINE AND QUIZ -->
     <script src="script.js"></script>
 
 </body>
 </html>
+```
