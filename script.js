@@ -1568,7 +1568,7 @@ if (restartQuizButton) {
 
 
 
-let money = 500;
+let money = 1000;
 let games_score = 0;
 let happiness = 50;
 let population = 0;
